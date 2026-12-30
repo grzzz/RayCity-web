@@ -1,0 +1,185 @@
+{
+ "format": "cs2-roadsurfaces-v1",
+ "note": "属性 GUID 16B nibble-swap = 目标条目 .cid 内容；_WorldspaceUVScale=0.1 → 10m 一块",
+ "surfaces": {
+  "Game\\Blob_Net.cok::Asphalt_d74ffe82ee95e2cdef1ca37aa95e5ff6.Surface": {
+   "_WorldspaceUVScale": null,
+   "_WorldspaceAlbedo": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "Asphalt_WorldspaceBaseColor_1a4c0668b7015b09c9bf30b29c4c55b9.Texture"
+   },
+   "_WorldspaceMaskMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "Asphalt_WorldspaceMaskMap_c716470a7290e18cb2d7fee45b601df6.Texture"
+   },
+   "_WorldspaceNormalMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "Asphalt_WorldspaceNormal_4ca2f9cb8b352338c68438730b288327.Texture"
+   },
+   "_BaseColorMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "ConcreteSidewalk_BaseColor.Texture"
+   },
+   "_MaskMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "ConcreteSidewalk_MaskMap.Texture"
+   },
+   "_NormalMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "ConcreteSidewalk_Normal.Texture"
+   },
+   "_TANGENTSPACE_OCTO": null
+  },
+  "Game\\Blob_Net.cok::ParkingLane_c1dea38eeabcba0be169ff2762e18bfe.Surface": {
+   "_WorldspaceUVScale": null,
+   "_BaseColorMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "ParkingLane7_BaseColor_1246add93fb125955df272e4a808c491.Texture"
+   },
+   "_MaskMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "ParkingLane7_MaskMap_2cb6c9064f4cd0f7dfff3a83973c9e62.Texture"
+   },
+   "_NormalMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "ParkingLane7_Normal_72bd408b6498dfa506967bc85ec3891c.Texture"
+   },
+   "_WorldspaceAlbedo": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "Asphalt_WorldspaceBaseColor_1a4c0668b7015b09c9bf30b29c4c55b9.Texture"
+   },
+   "_WorldspaceMaskMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "Asphalt_WorldspaceMaskMap_c716470a7290e18cb2d7fee45b601df6.Texture"
+   },
+   "_WorldspaceNormalMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "Asphalt_WorldspaceNormal_4ca2f9cb8b352338c68438730b288327.Texture"
+   },
+   "_TANGENTSPACE_OCTO": null
+  },
+  "Game\\Blob_Net.cok::RoadGrassTemperate_6c3a9df2308103e6293738fc72aba0b8.Surface": {
+   "_WorldspaceUVScale": null,
+   "_WorldspaceAlbedo": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "RoadGrassTemperate_WorldspaceBaseColor_65a315f9d0f9f82dc58eecbeccd6dc95.Texture"
+   },
+   "_WorldspaceMaskMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "RoadGrassTemperate_WorldspaceMaskMap_c5b246011cdae4ddce0fbbe02988b431.Texture"
+   },
+   "_WorldspaceNormalMap": {
+    "cok": "Game\\Blob_Net.cok",
+    "entry": "RoadGrassTemperate_WorldspaceNormal_675f9afd7942e2dd88768daabb2c5f57.Texture"
+   },
+   "_TANGENTSPACE_OCTO": null
+  }
+ },
+ "baked": {
+  "road_asphalt_color": {
+   "file": "cs2-tex/road_asphalt_color.jpg",
+   "src": "Game\\Blob_Net.cok::Asphalt_WorldspaceBaseColor_1a4c0668b7015b09c9bf30b29c4c55b9.Texture",
+   "srcSize": [
+    2048,
+    2048
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 58753
+  },
+  "road_asphalt_normal": {
+   "file": "cs2-tex/road_asphalt_normal.jpg",
+   "src": "Game\\Blob_Net.cok::Asphalt_WorldspaceNormal_4ca2f9cb8b352338c68438730b288327.Texture",
+   "srcSize": [
+    2048,
+    2048
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 90670
+  },
+  "road_asphalt_mask": {
+   "file": "cs2-tex/road_asphalt_mask.jpg",
+   "src": "Game\\Blob_Net.cok::Asphalt_WorldspaceMaskMap_c716470a7290e18cb2d7fee45b601df6.Texture",
+   "srcSize": [
+    2048,
+    2048
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 25245
+  },
+  "road_sidewalk_color": {
+   "file": "cs2-tex/road_sidewalk_color.jpg",
+   "src": "Game\\Blob_Net.cok::ConcreteSidewalk_BaseColor.Texture",
+   "srcSize": [
+    2048,
+    4096
+   ],
+   "size": [
+    256,
+    512
+   ],
+   "bytes": 10776
+  },
+  "road_sidewalk_normal": {
+   "file": "cs2-tex/road_sidewalk_normal.jpg",
+   "src": "Game\\Blob_Net.cok::ConcreteSidewalk_Normal.Texture",
+   "srcSize": [
+    2048,
+    4096
+   ],
+   "size": [
+    256,
+    512
+   ],
+   "bytes": 9946
+  },
+  "road_sidewalk_mask": {
+   "file": "cs2-tex/road_sidewalk_mask.jpg",
+   "src": "Game\\Blob_Net.cok::ConcreteSidewalk_MaskMap.Texture",
+   "srcSize": [
+    2048,
+    4096
+   ],
+   "size": [
+    256,
+    512
+   ],
+   "bytes": 1891
+  },
+  "road_parkinglane_color": {
+   "file": "cs2-tex/road_parkinglane_color.jpg",
+   "src": "Game\\Blob_Net.cok::ParkingLane7_BaseColor_1246add93fb125955df272e4a808c491.Texture",
+   "srcSize": [
+    4096,
+    4096
+   ],
+   "size": [
+    256,
+    512
+   ],
+   "bytes": 10306
+  },
+  "road_grass_color": {
+   "file": "cs2-tex/road_grass_color.jpg",
+   "src": "Game\\Blob_Net.cok::RoadGrassTemperate_WorldspaceBaseColor_65a315f9d0f9f82dc58eecbeccd6dc95.Texture",
+   "srcSize": [
+    2048,
+    2048
+   ],
+   "size": [
+    512,
+    512
+   ],
+   "bytes": 63187
+  }
+ },
+ "buildSeconds": 6.88
+}

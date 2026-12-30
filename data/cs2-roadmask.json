@@ -1,0 +1,11 @@
+{
+ "n": 4096,
+ "half": 7168.0,
+ "span": 14336.0,
+ "cell": 3.5,
+ "range": 6.0,
+ "format": "float16 little-endian, positive = inside road corridor (m), clipped ±range",
+ "insideFraction": 0.0793,
+ "note": "base64: 每条地面边贝塞尔 xz 沿法向展 width/2，端点平头；4096² 与地形高度图同范围同约定",
+ "buildSeconds": 40.75
+}

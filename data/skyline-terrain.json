@@ -1,0 +1,42 @@
+{
+  "source": "skyline/out/america_payload.json",
+  "name": "Barrier Island",
+  "city": "America",
+  "n": 2048,
+  "span": 14336,
+  "mapHalf": 7168,
+  "terrainHalf": 7168,
+  "waterY": 0,
+  "min": -94.563,
+  "max": 290.022,
+  "srcN": 768,
+  "srcWaterLevel": 404.88,
+  "srcElev": [
+    310.3,
+    696.9
+  ],
+  "srcWaterPct": 38.6,
+  "srcBbox": [
+    -6355.9,
+    -6947.9,
+    5780.9,
+    7048.3
+  ],
+  "srcCenter": [
+    -3261.1,
+    1438.7
+  ],
+  "graded": {
+    "tool": "tools/bake-skyline-terrain-grade.mjs",
+    "blend": 3.5,
+    "nGradeSegs": 33353,
+    "nGradeRaised": 291,
+    "nSkipTunnel": 1628,
+    "nSkipElev": 6016,
+    "juncCells": 46186,
+    "cellsModified": 527580,
+    "maxDh": 11.52,
+    "rawN": 1024,
+    "note": "道路走廊压平到曲线高程（《天际线2》铺路口径）：贴地 + 离原始地形 ≤8m 的 Raised/路堤段填方整形；>8m 真高架桥/隧道不整平；原始 1024 场备份 out/tmp/skyline-terrain.raw1024.bak"
+  }
+}

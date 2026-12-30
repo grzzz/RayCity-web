@@ -1,0 +1,106 @@
+{
+  "source": "29-十二月-08-34-00.cok",
+  "name": "Barrier Island",
+  "city": "America",
+  "n": 4096,
+  "span": 14336.0,
+  "half": 7168.0,
+  "cell": 3.5,
+  "waterLevel": 404.88,
+  "min": -94.563,
+  "max": 292.943,
+  "packing": "u16 row-delta, low-byte plane + high-byte plane, gzip",
+  "water": {
+    "file": "cs2-water.bin.gz",
+    "n": 2048,
+    "cell": 7.0,
+    "depthMax": 95.0,
+    "flowMax": 0.5,
+    "wetThreshold": 0.08,
+    "abyssSkip": -6.0,
+    "layout": "RGBA8: lo=depth&255, hi=depth>>8, b=flowX, a=flowZ (bias 128)"
+  },
+  "textures": {
+    "grass_color": {
+      "file": "cs2-tex/grass_color.jpg",
+      "src": "Grass_temperate_01_Basecolor.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.249,
+      "bytes": 295565
+    },
+    "grass_normal": {
+      "file": "cs2-tex/grass_normal.jpg",
+      "src": "Grass_temperate_01_Normal.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.59,
+      "bytes": 616078
+    },
+    "dirt_color": {
+      "file": "cs2-tex/dirt_color.jpg",
+      "src": "Dirt_temperate_01_Basecolor.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.342,
+      "bytes": 267849
+    },
+    "dirt_normal": {
+      "file": "cs2-tex/dirt_normal.jpg",
+      "src": "Dirt_temperate_01_Normal.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.633,
+      "bytes": 615221
+    },
+    "rock_color": {
+      "file": "cs2-tex/rock_color.jpg",
+      "src": "Rock_temperate_01_Basecolor.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.387,
+      "bytes": 188611
+    },
+    "rock_normal": {
+      "file": "cs2-tex/rock_normal.jpg",
+      "src": "Rock_temperate_01_Normal.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.614,
+      "bytes": 603515
+    },
+    "sand_color": {
+      "file": "cs2-tex/sand_color.jpg",
+      "src": "Sand_temperate_01_Basecolor.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.433,
+      "bytes": 161336
+    },
+    "sand_normal": {
+      "file": "cs2-tex/sand_normal.jpg",
+      "src": "Sand_temperate_01_Normal.Texture",
+      "srcSize": [
+        2048,
+        2048
+      ],
+      "mean": 0.665,
+      "bytes": 184094
+    }
+  },
+  "buildSeconds": 16.9
+}

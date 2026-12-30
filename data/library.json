@@ -1,0 +1,2544 @@
+{
+  "version": 2,
+  "kind": "cs2-surface-library",
+  "texWidth": 2048,
+  "textureSpec": {
+    "base": 1024,
+    "mask": 512,
+    "interior": 256
+  },
+  "counts": {
+    "types": 30,
+    "tris": 363964,
+    "wins": 18317,
+    "cells": 2379676,
+    "refs": 2259112
+  },
+  "bytes": {
+    "tri": 23293696,
+    "win": 2344576,
+    "cell": 19037408,
+    "refs": 9036448,
+    "totalGeometryFloatsBytes": 53712128
+  },
+  "interiors": [
+    {
+      "name": "Industrial01",
+      "file": "tex/interior-Industrial01.png",
+      "w": 256,
+      "h": 256,
+      "bytes": 262144,
+      "outBytes": 107647
+    },
+    {
+      "name": "CommercialHigh01",
+      "file": "tex/interior-CommercialHigh01.png",
+      "w": 256,
+      "h": 256,
+      "bytes": 262144,
+      "outBytes": 116198
+    },
+    {
+      "name": "CommercialLow01",
+      "file": "tex/interior-CommercialLow01.png",
+      "w": 256,
+      "h": 256,
+      "bytes": 262144,
+      "outBytes": 113658
+    },
+    {
+      "name": "Office",
+      "file": "tex/interior-Office.png",
+      "w": 256,
+      "h": 256,
+      "bytes": 262144,
+      "outBytes": 91827
+    },
+    {
+      "name": "ResidentialLow01",
+      "file": "tex/interior-ResidentialLow01.png",
+      "w": 256,
+      "h": 256,
+      "bytes": 262144,
+      "outBytes": 124214
+    },
+    {
+      "name": "Default",
+      "file": "tex/interior-Default.png",
+      "w": 256,
+      "h": 256,
+      "bytes": 262144,
+      "outBytes": 109160
+    },
+    {
+      "name": "ResidentialHigh01",
+      "file": "tex/interior-ResidentialHigh01.png",
+      "w": 256,
+      "h": 256,
+      "bytes": 262144,
+      "outBytes": 110018
+    }
+  ],
+  "types": [
+    {
+      "id": "hydroelectricpowerplant01",
+      "name": "HydroelectricPowerPlant01",
+      "label": "水电站",
+      "group": "service-electricity",
+      "src": "service-electricity/hydroelectricpowerplant01",
+      "size": [
+        46.73,
+        53.9458,
+        66.6384
+      ],
+      "min": [
+        -27.21,
+        -31.1821,
+        -54.5625
+      ],
+      "triCount": 7960,
+      "winCount": 10,
+      "winQuads": 10,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          50,
+          57,
+          71
+        ],
+        "cell": 0.9500000000000001,
+        "cellCount": 202350,
+        "refCount": 32872,
+        "maxRefsPerCell": 110
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          1,
+          1,
+          1
+        ],
+        "c1": [
+          0.32772690475622723,
+          0.5395043854082311,
+          0.7757875988735421
+        ],
+        "c2": [
+          0.4725803043821549,
+          0.4725803043821549,
+          0.4725803043821549
+        ]
+      },
+      "winCell": 7,
+      "interior": "Industrial01",
+      "interiorTex": {
+        "file": "tex/interior-Industrial01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 107647
+      },
+      "tex": {
+        "base": {
+          "file": "tex/hydroelectricpowerplant01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/hydroelectricpowerplant01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 1189925,
+        "mask": 5500
+      },
+      "triStart": 0,
+      "winStart": 0,
+      "cellStart": 0,
+      "refStart": 0,
+      "loadMs": 582
+    },
+    {
+      "id": "transformerstation01",
+      "name": "TransformerStation01",
+      "label": "变电站",
+      "group": "service-electricity",
+      "src": "service-electricity/transformerstation01",
+      "size": [
+        38.4224,
+        22.7637,
+        48.9648
+      ],
+      "min": [
+        -20.2852,
+        0,
+        -25.7837
+      ],
+      "triCount": 23615,
+      "winCount": 12,
+      "winQuads": 12,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          49,
+          29,
+          62
+        ],
+        "cell": 0.8,
+        "cellCount": 88102,
+        "refCount": 65638,
+        "maxRefsPerCell": 208
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.07418324247324605,
+          0.07418324247324605,
+          0.07418324247324605
+        ],
+        "c1": [
+          0.8367674032667214,
+          0.8367674032667214,
+          0.8367674032667214
+        ],
+        "c2": [
+          0.7615438996121007,
+          0.7615438996121007,
+          0.7615438996121007
+        ]
+      },
+      "winCell": 7,
+      "interior": "Industrial01",
+      "interiorTex": {
+        "file": "tex/interior-Industrial01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 107647
+      },
+      "tex": {
+        "base": {
+          "file": "tex/transformerstation01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/transformerstation01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 779606,
+        "mask": 11358
+      },
+      "triStart": 127360,
+      "winStart": 320,
+      "cellStart": 404700,
+      "refStart": 32872,
+      "loadMs": 685
+    },
+    {
+      "id": "windturbine01",
+      "name": "WindTurbine01",
+      "label": "风力发电机",
+      "group": "service-electricity",
+      "src": "service-electricity/windturbine01",
+      "size": [
+        89.377,
+        145.0742,
+        17.875
+      ],
+      "min": [
+        -44.6729,
+        0,
+        -10.6995
+      ],
+      "triCount": 8338,
+      "winCount": 0,
+      "winQuads": 0,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          86,
+          139,
+          18
+        ],
+        "cell": 1.05,
+        "cellCount": 215172,
+        "refCount": 44535,
+        "maxRefsPerCell": 151
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          1,
+          1,
+          1
+        ],
+        "c1": [
+          1,
+          1,
+          1
+        ],
+        "c2": [
+          1,
+          1,
+          1
+        ]
+      },
+      "winCell": 1,
+      "interior": "Industrial01",
+      "interiorTex": {
+        "file": "tex/interior-Industrial01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 107647
+      },
+      "tex": {
+        "base": {
+          "file": "tex/windturbine01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/windturbine01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 750025,
+        "mask": 19847
+      },
+      "triStart": 505200,
+      "winStart": 704,
+      "cellStart": 580904,
+      "refStart": 98510,
+      "loadMs": 990
+    },
+    {
+      "id": "smallcoalpowerplant01",
+      "name": "SmallCoalPowerPlant01",
+      "label": "燃煤电厂",
+      "group": "service-electricity",
+      "src": "service-electricity/smallcoalpowerplant01",
+      "size": [
+        85.167,
+        69.1643,
+        121.332
+      ],
+      "min": [
+        -37.167,
+        -0.0296,
+        -62.2998
+      ],
+      "triCount": 56784,
+      "winCount": 134,
+      "winQuads": 134,
+      "skippedDegenerate": 4,
+      "grid": {
+        "dim": [
+          57,
+          47,
+          81
+        ],
+        "cell": 1.5,
+        "cellCount": 216999,
+        "refCount": 183976,
+        "maxRefsPerCell": 263
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.6562864980413218,
+          0.6562864980413218,
+          0.6562864980413218
+        ],
+        "c1": [
+          0.3255949045019142,
+          0.5379185804438215,
+          0.7775543396410447
+        ],
+        "c2": [
+          0.26035858328299966,
+          0.26035858328299966,
+          0.26035858328299966
+        ]
+      },
+      "winCell": 6,
+      "interior": "Industrial01",
+      "interiorTex": {
+        "file": "tex/interior-Industrial01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 107647
+      },
+      "tex": {
+        "base": {
+          "file": "tex/smallcoalpowerplant01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/smallcoalpowerplant01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 943833,
+        "mask": 16415
+      },
+      "triStart": 638608,
+      "winStart": 704,
+      "cellStart": 1011248,
+      "refStart": 143045,
+      "loadMs": 651
+    },
+    {
+      "id": "medicalclinic01",
+      "name": "MedicalClinic01",
+      "label": "社区诊所",
+      "group": "service-health",
+      "src": "service-health/medicalclinic01",
+      "size": [
+        50.2974,
+        11.5154,
+        45.3872
+      ],
+      "min": [
+        -18.0718,
+        0,
+        -22.4072
+      ],
+      "triCount": 5394,
+      "winCount": 90,
+      "winQuads": 85,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          63,
+          15,
+          57
+        ],
+        "cell": 0.8,
+        "cellCount": 53865,
+        "refCount": 46979,
+        "maxRefsPerCell": 60
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          1,
+          0.8206615981043967,
+          0.6174758925887691
+        ],
+        "c1": [
+          0.18877568764867392,
+          0.17243454863940633,
+          0.15441305649813317
+        ],
+        "c2": [
+          0.6231578229969201,
+          0.023126595414652965,
+          0.023126595414652965
+        ]
+      },
+      "winCell": 11,
+      "interior": "CommercialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 116198
+      },
+      "tex": {
+        "base": {
+          "file": "tex/medicalclinic01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/medicalclinic01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 1003198,
+        "mask": 2147
+      },
+      "triStart": 1547152,
+      "winStart": 4992,
+      "cellStart": 1445246,
+      "refStart": 327021,
+      "loadMs": 525
+    },
+    {
+      "id": "medicalclinic02",
+      "name": "MedicalClinic02",
+      "label": "街角诊所",
+      "group": "service-health",
+      "src": "service-health/medicalclinic02",
+      "size": [
+        24.3674,
+        5.3236,
+        19.2513
+      ],
+      "min": [
+        -12.3115,
+        0,
+        -4.9115
+      ],
+      "triCount": 1690,
+      "winCount": 34,
+      "winQuads": 33,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          31,
+          7,
+          25
+        ],
+        "cell": 0.8,
+        "cellCount": 5425,
+        "refCount": 9027,
+        "maxRefsPerCell": 62
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.20400060535208592,
+          0.20400060535208592,
+          0.20400060535208592
+        ],
+        "c1": [
+          1,
+          0.15640967146267315,
+          0.15640967146267315
+        ],
+        "c2": [
+          0.282465498489562,
+          0.282465498489562,
+          0.282465498489562
+        ]
+      },
+      "winCell": 14,
+      "interior": "CommercialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 116198
+      },
+      "tex": {
+        "base": {
+          "file": "tex/medicalclinic02.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/medicalclinic02.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 344861,
+        "mask": 6102
+      },
+      "triStart": 1633456,
+      "winStart": 7872,
+      "cellStart": 1552976,
+      "refStart": 374000,
+      "loadMs": 710
+    },
+    {
+      "id": "hospital01",
+      "name": "Hospital01",
+      "label": "综合医院",
+      "group": "service-health",
+      "src": "service-health/hospital01",
+      "size": [
+        125.7021,
+        51.3604,
+        69.4912
+      ],
+      "min": [
+        -37.5322,
+        0,
+        -32.791
+      ],
+      "triCount": 36614,
+      "winCount": 2574,
+      "winQuads": 1356,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          97,
+          40,
+          54
+        ],
+        "cell": 1.3,
+        "cellCount": 209520,
+        "refCount": 170920,
+        "maxRefsPerCell": 755
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          1,
+          0,
+          0
+        ],
+        "c1": [
+          0,
+          1,
+          0
+        ],
+        "c2": [
+          0,
+          0,
+          1
+        ]
+      },
+      "winCell": 8,
+      "interior": "CommercialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 116198
+      },
+      "tex": {
+        "base": {
+          "file": "tex/hospital01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/hospital01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 543453,
+        "mask": 4495
+      },
+      "triStart": 1660496,
+      "winStart": 8960,
+      "cellStart": 1563826,
+      "refStart": 383027,
+      "loadMs": 1488
+    },
+    {
+      "id": "firehouse01",
+      "name": "FireHouse01",
+      "label": "消防站",
+      "group": "service-fire",
+      "src": "service-fire/firehouse01",
+      "size": [
+        17.931,
+        21.3623,
+        31.1309
+      ],
+      "min": [
+        -15.6968,
+        0,
+        -14.8501
+      ],
+      "triCount": 5004,
+      "winCount": 78,
+      "winQuads": 45,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          23,
+          27,
+          39
+        ],
+        "cell": 0.8,
+        "cellCount": 24219,
+        "refCount": 49110,
+        "maxRefsPerCell": 151
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          1,
+          1,
+          1
+        ],
+        "c1": [
+          0.18560862358492325,
+          0.18560862358492325,
+          0.18560862358492325
+        ],
+        "c2": [
+          0.24117641781510898,
+          0.207437353903291,
+          0.15958862716406882
+        ]
+      },
+      "winCell": 4,
+      "interior": "CommercialLow01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialLow01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 113658
+      },
+      "tex": {
+        "base": {
+          "file": "tex/firehouse01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/firehouse01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 807965,
+        "mask": 7170
+      },
+      "triStart": 2246320,
+      "winStart": 91328,
+      "cellStart": 1982866,
+      "refStart": 553947,
+      "loadMs": 608
+    },
+    {
+      "id": "policestation01",
+      "name": "PoliceStation01",
+      "label": "警察局",
+      "group": "service-police",
+      "src": "service-police/policestation01",
+      "size": [
+        38.7446,
+        14.23,
+        27.4246
+      ],
+      "min": [
+        -7.7104,
+        0,
+        -13.3643
+      ],
+      "triCount": 7081,
+      "winCount": 706,
+      "winQuads": 233,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          49,
+          18,
+          35
+        ],
+        "cell": 0.8,
+        "cellCount": 30870,
+        "refCount": 74525,
+        "maxRefsPerCell": 130
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.6243669853667839,
+          0.6243669853667839,
+          0.6243669853667839
+        ],
+        "c1": [
+          0.3012056827400906,
+          0.3012056827400906,
+          0.3012056827400906
+        ],
+        "c2": [
+          0.2376194672083787,
+          0.34483147650383716,
+          0.6904204126767812
+        ]
+      },
+      "winCell": 6,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/policestation01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/policestation01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 779036,
+        "mask": 8440
+      },
+      "triStart": 2326384,
+      "winStart": 93824,
+      "cellStart": 2031304,
+      "refStart": 603057,
+      "loadMs": 701
+    },
+    {
+      "id": "elementaryschool01",
+      "name": "ElementarySchool01",
+      "label": "小学",
+      "group": "service-education",
+      "src": "service-education/elementaryschool01",
+      "size": [
+        65.7402,
+        25.0647,
+        35.915
+      ],
+      "min": [
+        -32.8701,
+        -0.0012,
+        -14.8076
+      ],
+      "triCount": 13135,
+      "winCount": 556,
+      "winQuads": 418,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          83,
+          32,
+          45
+        ],
+        "cell": 0.8,
+        "cellCount": 119520,
+        "refCount": 142367,
+        "maxRefsPerCell": 224
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          1,
+          0.8530560979270929,
+          0.6816557791723001
+        ],
+        "c1": [
+          0.39154150116092784,
+          0.15502580605916302,
+          0.15502580605916302
+        ],
+        "c2": [
+          1,
+          0.8182311098760403,
+          0.6055236806869145
+        ]
+      },
+      "winCell": 4,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/elementaryschool01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/elementaryschool01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 967153,
+        "mask": 1876
+      },
+      "triStart": 2439680,
+      "winStart": 116416,
+      "cellStart": 2093044,
+      "refStart": 677582,
+      "loadMs": 885
+    },
+    {
+      "id": "watertower01",
+      "name": "WaterTower01",
+      "label": "水塔",
+      "group": "service-water",
+      "src": "service-water/watertower01",
+      "size": [
+        18.6323,
+        51.4443,
+        18.6323
+      ],
+      "min": [
+        -9.3162,
+        0,
+        -9.3162
+      ],
+      "triCount": 13432,
+      "winCount": 0,
+      "winQuads": 0,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          24,
+          65,
+          24
+        ],
+        "cell": 0.8,
+        "cellCount": 37440,
+        "refCount": 123135,
+        "maxRefsPerCell": 144
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.6684512617410924,
+          0.5835211825310951,
+          0.4829297890920564
+        ],
+        "c1": [
+          0.30585823535444834,
+          0.30585823535444834,
+          0.30585823535444834
+        ],
+        "c2": [
+          0.0024303405572755417,
+          0.31854677812509186,
+          0.49100317549211797
+        ]
+      },
+      "winCell": 2,
+      "interior": "Industrial01",
+      "interiorTex": {
+        "file": "tex/interior-Industrial01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 107647
+      },
+      "tex": {
+        "base": {
+          "file": "tex/watertower01.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/watertower01.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 557040,
+        "mask": 4526
+      },
+      "triStart": 2649840,
+      "winStart": 134208,
+      "cellStart": 2332084,
+      "refStart": 819949,
+      "loadMs": 1448
+    },
+    {
+      "id": "na-residentiallow01-l3-4x4",
+      "name": "NA_ResidentialLow01_L3_4x4",
+      "label": "美式独栋",
+      "group": "residential-low",
+      "src": "residential-low/na-residentiallow01-l3-4x4",
+      "size": [
+        20.1384,
+        7.4415,
+        25.4241
+      ],
+      "min": [
+        -10.6384,
+        0,
+        -12.7834
+      ],
+      "triCount": 2020,
+      "winCount": 66,
+      "winQuads": 42,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          26,
+          10,
+          32
+        ],
+        "cell": 0.8,
+        "cellCount": 8320,
+        "refCount": 16265,
+        "maxRefsPerCell": 90
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.3387508176958536,
+          0.3387508176958536,
+          0.3387508176958536
+        ],
+        "c1": [
+          0.32205959432982356,
+          0.32205959432982356,
+          0.32205959432982356
+        ],
+        "c2": [
+          0.5911931500268643,
+          0.45917659091839597,
+          0.27064344320002387
+        ]
+      },
+      "winCell": 13,
+      "interior": "ResidentialLow01",
+      "interiorTex": {
+        "file": "tex/interior-ResidentialLow01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 124214
+      },
+      "tex": {
+        "base": {
+          "file": "tex/na-residentiallow01-l3-4x4.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/na-residentiallow01-l3-4x4.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 618019,
+        "mask": 4793
+      },
+      "triStart": 2864752,
+      "winStart": 134208,
+      "cellStart": 2406964,
+      "refStart": 943084,
+      "loadMs": 704
+    },
+    {
+      "id": "eu-residentiallow01-l3-3x2",
+      "name": "EU_ResidentialLow01_L3_3x2",
+      "label": "欧式洋房",
+      "group": "residential-low",
+      "src": "residential-low/eu-residentiallow01-l3-3x2",
+      "size": [
+        18.1521,
+        6.7527,
+        8.0402
+      ],
+      "min": [
+        -9.1387,
+        0,
+        -4.0403
+      ],
+      "triCount": 3880,
+      "winCount": 28,
+      "winQuads": 27,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          23,
+          9,
+          11
+        ],
+        "cell": 0.8,
+        "cellCount": 2277,
+        "refCount": 13749,
+        "maxRefsPerCell": 121
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          1,
+          1,
+          1
+        ],
+        "c1": [
+          0.33417166921235947,
+          0.12630734228846519,
+          0.12630734228846519
+        ],
+        "c2": [
+          1,
+          1,
+          1
+        ]
+      },
+      "winCell": 13,
+      "interior": "ResidentialLow01",
+      "interiorTex": {
+        "file": "tex/interior-ResidentialLow01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 124214
+      },
+      "tex": {
+        "base": {
+          "file": "tex/eu-residentiallow01-l3-3x2.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/eu-residentiallow01-l3-3x2.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 194595,
+        "mask": 12481
+      },
+      "triStart": 2897072,
+      "winStart": 136320,
+      "cellStart": 2423604,
+      "refStart": 959349,
+      "loadMs": 550
+    },
+    {
+      "id": "eu-residentiallow01-l5-2x4",
+      "name": "EU_ResidentialLow01_L5_2x4",
+      "label": "欧式宽宅",
+      "group": "residential-low",
+      "src": "residential-low/eu-residentiallow01-l5-2x4",
+      "size": [
+        14.4988,
+        5.8465,
+        28.1392
+      ],
+      "min": [
+        -7.1694,
+        -0.0002,
+        -14.0046
+      ],
+      "triCount": 3308,
+      "winCount": 92,
+      "winQuads": 76,
+      "skippedDegenerate": 2,
+      "grid": {
+        "dim": [
+          19,
+          8,
+          36
+        ],
+        "cell": 0.8,
+        "cellCount": 5472,
+        "refCount": 13421,
+        "maxRefsPerCell": 70
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.3559360483824701,
+          0.3559360483824701,
+          0.3559360483824701
+        ],
+        "c1": [
+          0.5911931500268643,
+          0.5911931500268643,
+          0.5911931500268643
+        ],
+        "c2": [
+          0.09462962659456918,
+          0.09462962659456918,
+          0.09462962659456918
+        ]
+      },
+      "winCell": 14,
+      "interior": "ResidentialLow01",
+      "interiorTex": {
+        "file": "tex/interior-ResidentialLow01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 124214
+      },
+      "tex": {
+        "base": {
+          "file": "tex/eu-residentiallow01-l5-2x4.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/eu-residentiallow01-l5-2x4.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 623004,
+        "mask": 11975
+      },
+      "triStart": 2959152,
+      "winStart": 137216,
+      "cellStart": 2428158,
+      "refStart": 973098,
+      "loadMs": 613
+    },
+    {
+      "id": "na-residentialmedium01-l3-3x2",
+      "name": "NA_ResidentialMedium01_L3_3x2",
+      "label": "中层公寓",
+      "group": "residential-medium",
+      "src": "residential-medium/na-residentialmedium01-l3-3x2",
+      "size": [
+        17.4297,
+        31.3047,
+        15.3662
+      ],
+      "min": [
+        -8.7075,
+        0,
+        -7.7247
+      ],
+      "triCount": 7896,
+      "winCount": 342,
+      "winQuads": 340,
+      "skippedDegenerate": 1,
+      "grid": {
+        "dim": [
+          22,
+          40,
+          20
+        ],
+        "cell": 0.8,
+        "cellCount": 17600,
+        "refCount": 34703,
+        "maxRefsPerCell": 76
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          0.21035746771073105,
+          0.21035746771073105,
+          0.21035746771073105
+        ],
+        "c1": [
+          0.746494478583718,
+          0.746494478583718,
+          0.746494478583718
+        ],
+        "c2": [
+          0.8605396144923774,
+          0.7693295961836637,
+          0.6090950381129484
+        ]
+      },
+      "winCell": 15,
+      "interior": "Default",
+      "interiorTex": {
+        "file": "tex/interior-Default.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 109160
+      },
+      "tex": {
+        "base": {
+          "file": "tex/na-residentialmedium01-l3-3x2.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/na-residentialmedium01-l3-3x2.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 801006,
+        "mask": 8064
+      },
+      "triStart": 3012080,
+      "winStart": 140160,
+      "cellStart": 2439102,
+      "refStart": 986519,
+      "loadMs": 521
+    },
+    {
+      "id": "na-residentialhigh01-l3-2x2",
+      "name": "NA_ResidentialHigh01_L3_2x2",
+      "label": "北美高层公寓",
+      "group": "residential-high",
+      "src": "residential-high/na-residentialhigh01-l3-2x2",
+      "size": [
+        13.4448,
+        56.6494,
+        14.4166
+      ],
+      "min": [
+        -6.7224,
+        0,
+        -7.2313
+      ],
+      "triCount": 17945,
+      "winCount": 732,
+      "winQuads": 732,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          17,
+          71,
+          19
+        ],
+        "cell": 0.8,
+        "cellCount": 22933,
+        "refCount": 65401,
+        "maxRefsPerCell": 56
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          1,
+          0.8806823515795659,
+          0.7068446300191832
+        ],
+        "c1": [
+          0.8605396144923774,
+          0.8605396144923774,
+          0.8605396144923774
+        ],
+        "c2": [
+          1,
+          0.8269598327565377,
+          0.6295646046634078
+        ]
+      },
+      "winCell": 9,
+      "interior": "ResidentialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-ResidentialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 110018
+      },
+      "tex": {
+        "base": {
+          "file": "tex/na-residentialhigh01-l3-2x2.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/na-residentialhigh01-l3-2x2.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 796376,
+        "mask": 14844
+      },
+      "triStart": 3138416,
+      "winStart": 151104,
+      "cellStart": 2474302,
+      "refStart": 1021222,
+      "loadMs": 569
+    },
+    {
+      "id": "eu-residentialhigh01-l5-3x4",
+      "name": "EU_ResidentialHigh01_L5_3x4",
+      "label": "欧式高层塔楼",
+      "group": "residential-high",
+      "src": "residential-high/eu-residentialhigh01-l5-3x4",
+      "size": [
+        21.4558,
+        81.0449,
+        26.9338
+      ],
+      "min": [
+        -10.6936,
+        0,
+        -13.5679
+      ],
+      "triCount": 19995,
+      "winCount": 780,
+      "winQuads": 776,
+      "skippedDegenerate": 1,
+      "grid": {
+        "dim": [
+          27,
+          102,
+          34
+        ],
+        "cell": 0.8,
+        "cellCount": 93636,
+        "refCount": 120853,
+        "maxRefsPerCell": 72
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          0.2664174622532126,
+          0.2664174622532126,
+          0.2664174622532126
+        ],
+        "c1": [
+          0.6435479853226613,
+          0.5967329949925543,
+          0.5363354978909034
+        ],
+        "c2": [
+          0.5477945081433117,
+          0.19424032611459402,
+          0.19424032611459402
+        ]
+      },
+      "winCell": 3,
+      "interior": "ResidentialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-ResidentialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 110018
+      },
+      "tex": {
+        "base": {
+          "file": "tex/eu-residentialhigh01-l5-3x4.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/eu-residentialhigh01-l5-3x4.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 578219,
+        "mask": 11549
+      },
+      "triStart": 3425536,
+      "winStart": 174528,
+      "cellStart": 2520168,
+      "refStart": 1086623,
+      "loadMs": 705
+    },
+    {
+      "id": "na-residentialhigh01-l5-3x2",
+      "name": "NA_ResidentialHigh01_L5_3x2",
+      "label": "北美高层板楼",
+      "group": "residential-high",
+      "src": "residential-high/na-residentialhigh01-l5-3x2",
+      "size": [
+        22.3684,
+        74.4785,
+        15.3854
+      ],
+      "min": [
+        -11.1931,
+        0,
+        -7.3209
+      ],
+      "triCount": 15812,
+      "winCount": 668,
+      "winQuads": 668,
+      "skippedDegenerate": 1,
+      "grid": {
+        "dim": [
+          28,
+          94,
+          20
+        ],
+        "cell": 0.8,
+        "cellCount": 52640,
+        "refCount": 86770,
+        "maxRefsPerCell": 65
+      },
+      "palette": {
+        "index": 1,
+        "c0": [
+          0.39365116660202965,
+          0.37618646516667625,
+          0.3347721122968504
+        ],
+        "c1": [
+          0.6684512617410924,
+          0.6684512617410924,
+          0.6684512617410924
+        ],
+        "c2": [
+          1,
+          0.8468489413544662,
+          0.6307810004083549
+        ]
+      },
+      "winCell": 8,
+      "interior": "ResidentialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-ResidentialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 110018
+      },
+      "tex": {
+        "base": {
+          "file": "tex/na-residentialhigh01-l5-3x2.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/na-residentialhigh01-l5-3x2.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 568044,
+        "mask": 9584
+      },
+      "triStart": 3745456,
+      "winStart": 199488,
+      "cellStart": 2707440,
+      "refStart": 1207476,
+      "loadMs": 549
+    },
+    {
+      "id": "eu-commerciallow01-l1-2x2",
+      "name": "EU_CommercialLow01_L1_2x2",
+      "label": "欧式低密商铺",
+      "group": "commercial-low",
+      "src": "commercial-low/eu-commerciallow01-l1-2x2",
+      "size": [
+        12.7484,
+        4.4901,
+        13.2086
+      ],
+      "min": [
+        -6.3719,
+        0,
+        -6.7703
+      ],
+      "triCount": 2167,
+      "winCount": 22,
+      "winQuads": 22,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          16,
+          6,
+          17
+        ],
+        "cell": 0.8,
+        "cellCount": 1632,
+        "refCount": 8648,
+        "maxRefsPerCell": 98
+      },
+      "palette": {
+        "index": 1,
+        "c0": [
+          0.6313027321903466,
+          0.49794216653638673,
+          0.37080741759908886
+        ],
+        "c1": [
+          0.12126402020640804,
+          0.05216658645589159,
+          0.05216658645589159
+        ],
+        "c2": [
+          0.1221296140662559,
+          0.05285984433421492,
+          0.05285984433421492
+        ]
+      },
+      "winCell": 4,
+      "interior": "CommercialLow01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialLow01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 113658
+      },
+      "tex": {
+        "base": {
+          "file": "tex/eu-commerciallow01-l1-2x2.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/eu-commerciallow01-l1-2x2.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 449751,
+        "mask": 5226
+      },
+      "triStart": 3998448,
+      "winStart": 220864,
+      "cellStart": 2812720,
+      "refStart": 1294246,
+      "loadMs": 485
+    },
+    {
+      "id": "eu-commerciallow01-l3-4x5",
+      "name": "EU_CommercialLow01_L3_4x5",
+      "label": "欧式低密商场",
+      "group": "commercial-low",
+      "src": "commercial-low/eu-commerciallow01-l3-4x5",
+      "size": [
+        24.2275,
+        6.6234,
+        39.9995
+      ],
+      "min": [
+        -12.0962,
+        0,
+        -20.1948
+      ],
+      "triCount": 2931,
+      "winCount": 52,
+      "winQuads": 52,
+      "skippedDegenerate": 4,
+      "grid": {
+        "dim": [
+          31,
+          9,
+          50
+        ],
+        "cell": 0.8,
+        "cellCount": 13950,
+        "refCount": 23333,
+        "maxRefsPerCell": 99
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          1,
+          1,
+          1
+        ],
+        "c1": [
+          0.24256800819714067,
+          0.32867706677214137,
+          0.4214061324162678
+        ],
+        "c2": [
+          0.35655899473708247,
+          0.482483555820291,
+          0.6231578229969201
+        ]
+      },
+      "winCell": 1,
+      "interior": "CommercialLow01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialLow01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 113658
+      },
+      "tex": {
+        "base": {
+          "file": "tex/eu-commerciallow01-l3-4x5.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/eu-commerciallow01-l3-4x5.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 702929,
+        "mask": 11239
+      },
+      "triStart": 4033120,
+      "winStart": 221568,
+      "cellStart": 2815984,
+      "refStart": 1302894,
+      "loadMs": 678
+    },
+    {
+      "id": "na-commerciallow01-l5-5x5",
+      "name": "NA_CommercialLow01_L5_5x5",
+      "label": "北美低密商铺",
+      "group": "commercial-low",
+      "src": "commercial-low/na-commerciallow01-l5-5x5",
+      "size": [
+        34.4932,
+        6.49,
+        37.8672
+      ],
+      "min": [
+        -17.2466,
+        0,
+        -19.5195
+      ],
+      "triCount": 5792,
+      "winCount": 102,
+      "winQuads": 102,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          44,
+          9,
+          48
+        ],
+        "cell": 0.8,
+        "cellCount": 19008,
+        "refCount": 30804,
+        "maxRefsPerCell": 85
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          1,
+          0.4125293075712824,
+          0.4125293075712824
+        ],
+        "c1": [
+          0.26035858328299966,
+          0.26035858328299966,
+          0.26035858328299966
+        ],
+        "c2": [
+          0.15795572046648693,
+          0.15795572046648693,
+          0.15795572046648693
+        ]
+      },
+      "winCell": 13,
+      "interior": "CommercialLow01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialLow01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 113658
+      },
+      "tex": {
+        "base": {
+          "file": "tex/na-commerciallow01-l5-5x5.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/na-commerciallow01-l5-5x5.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 715436,
+        "mask": 6368
+      },
+      "triStart": 4080016,
+      "winStart": 223232,
+      "cellStart": 2843884,
+      "refStart": 1326227,
+      "loadMs": 654
+    },
+    {
+      "id": "eu-commercialhigh01-l5-4x6",
+      "name": "EU_CommercialHigh01_L5_4x6",
+      "label": "欧式高密商场",
+      "group": "commercial-high",
+      "src": "commercial-high/eu-commercialhigh01-l5-4x6",
+      "size": [
+        28.8447,
+        38.8853,
+        45.1934
+      ],
+      "min": [
+        -14.5308,
+        -0.0074,
+        -22.5454
+      ],
+      "triCount": 9810,
+      "winCount": 515,
+      "winQuads": 405,
+      "skippedDegenerate": 3,
+      "grid": {
+        "dim": [
+          37,
+          49,
+          57
+        ],
+        "cell": 0.8,
+        "cellCount": 103341,
+        "refCount": 85836,
+        "maxRefsPerCell": 43
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          0.22152066400061324,
+          0.22152066400061324,
+          0.22152066400061324
+        ],
+        "c1": [
+          1,
+          1,
+          1
+        ],
+        "c2": [
+          1,
+          1,
+          1
+        ]
+      },
+      "winCell": 0,
+      "interior": "CommercialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 116198
+      },
+      "tex": {
+        "base": {
+          "file": "tex/eu-commercialhigh01-l5-4x6.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/eu-commercialhigh01-l5-4x6.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 600831,
+        "mask": 7236
+      },
+      "triStart": 4172688,
+      "winStart": 226496,
+      "cellStart": 2881900,
+      "refStart": 1357031,
+      "loadMs": 1041
+    },
+    {
+      "id": "na-commercialhigh01-l5-4x4",
+      "name": "NA_CommercialHigh01_L5_4x4",
+      "label": "北美高密商业楼",
+      "group": "commercial-high",
+      "src": "commercial-high/na-commercialhigh01-l5-4x4",
+      "size": [
+        24.145,
+        57.2412,
+        30.2156
+      ],
+      "min": [
+        -12.1091,
+        -1.291,
+        -15.0886
+      ],
+      "triCount": 13628,
+      "winCount": 662,
+      "winQuads": 662,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          31,
+          72,
+          38
+        ],
+        "cell": 0.8,
+        "cellCount": 84816,
+        "refCount": 95438,
+        "maxRefsPerCell": 60
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          1,
+          1,
+          1
+        ],
+        "c1": [
+          0.7077740262336172,
+          0.6332179019251175,
+          0.5468341907360981
+        ],
+        "c2": [
+          0.18731666848765954,
+          0.18731666848765954,
+          0.18731666848765954
+        ]
+      },
+      "winCell": 9,
+      "interior": "CommercialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 116198
+      },
+      "tex": {
+        "base": {
+          "file": "tex/na-commercialhigh01-l5-4x4.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/na-commercialhigh01-l5-4x4.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 645268,
+        "mask": 11192
+      },
+      "triStart": 4329648,
+      "winStart": 242976,
+      "cellStart": 3088582,
+      "refStart": 1442867,
+      "loadMs": 568
+    },
+    {
+      "id": "na-commercialhigh01-l5-6x6",
+      "name": "NA_CommercialHigh01_L5_6x6",
+      "label": "北美商业综合体",
+      "group": "commercial-high",
+      "src": "commercial-high/na-commercialhigh01-l5-6x6",
+      "size": [
+        47.2856,
+        66.1992,
+        38.314
+      ],
+      "min": [
+        -23.6455,
+        0,
+        -19.2612
+      ],
+      "triCount": 7910,
+      "winCount": 186,
+      "winQuads": 186,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          56,
+          78,
+          46
+        ],
+        "cell": 0.8500000000000001,
+        "cellCount": 200928,
+        "refCount": 113868,
+        "maxRefsPerCell": 34
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          0.21776217009086743,
+          0.21776217009086743,
+          0.21776217009086743
+        ],
+        "c1": [
+          0.5600437131850012,
+          0.5110677136970491,
+          0.464685640888825
+        ],
+        "c2": [
+          0.1729245159075979,
+          0.1729245159075979,
+          0.1729245159075979
+        ]
+      },
+      "winCell": 9,
+      "interior": "CommercialHigh01",
+      "interiorTex": {
+        "file": "tex/interior-CommercialHigh01.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 116198
+      },
+      "tex": {
+        "base": {
+          "file": "tex/na-commercialhigh01-l5-6x6.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/na-commercialhigh01-l5-6x6.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 441308,
+        "mask": 4992
+      },
+      "triStart": 4547696,
+      "winStart": 264160,
+      "cellStart": 3258214,
+      "refStart": 1538305,
+      "loadMs": 826
+    },
+    {
+      "id": "officelow01-l3-4x3",
+      "name": "OfficeLow01_L3_4x3",
+      "label": "低密办公楼A",
+      "group": "office-low",
+      "src": "office-low/officelow01-l3-4x3",
+      "size": [
+        29.9741,
+        9.0493,
+        18.7866
+      ],
+      "min": [
+        -14.9133,
+        0,
+        -9.5127
+      ],
+      "triCount": 4436,
+      "winCount": 156,
+      "winQuads": 116,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          38,
+          12,
+          24
+        ],
+        "cell": 0.8,
+        "cellCount": 10944,
+        "refCount": 22771,
+        "maxRefsPerCell": 64
+      },
+      "palette": {
+        "index": 1,
+        "c0": [
+          1,
+          0.7866209865888789,
+          0.5524499056472159
+        ],
+        "c1": [
+          0.43808454459382157,
+          0.3852521413312475,
+          0.32076895209231016
+        ],
+        "c2": [
+          0.18390969866277906,
+          0.18390969866277906,
+          0.18390969866277906
+        ]
+      },
+      "winCell": 4,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/officelow01-l3-4x3.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/officelow01-l3-4x3.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 440780,
+        "mask": 9332
+      },
+      "triStart": 4674256,
+      "winStart": 270112,
+      "cellStart": 3660070,
+      "refStart": 1652173,
+      "loadMs": 604
+    },
+    {
+      "id": "officelow01-l5-4x5",
+      "name": "OfficeLow01_L5_4x5",
+      "label": "低密办公楼B",
+      "group": "office-low",
+      "src": "office-low/officelow01-l5-4x5",
+      "size": [
+        30.3992,
+        16.0029,
+        39.6372
+      ],
+      "min": [
+        -15.2432,
+        -0.0029,
+        -20.0322
+      ],
+      "triCount": 6049,
+      "winCount": 140,
+      "winQuads": 140,
+      "skippedDegenerate": 1,
+      "grid": {
+        "dim": [
+          38,
+          21,
+          50
+        ],
+        "cell": 0.8,
+        "cellCount": 39900,
+        "refCount": 40290,
+        "maxRefsPerCell": 75
+      },
+      "palette": {
+        "index": 1,
+        "c0": [
+          1,
+          1,
+          1
+        ],
+        "c1": [
+          0.3115884631896001,
+          0.25973643962310666,
+          0.20059730245572344
+        ],
+        "c2": [
+          1,
+          0.7842498622674311,
+          0.5477945081433117
+        ]
+      },
+      "winCell": 8,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/officelow01-l5-4x5.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/officelow01-l5-4x5.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 526700,
+        "mask": 15786
+      },
+      "triStart": 4745232,
+      "winStart": 275104,
+      "cellStart": 3681958,
+      "refStart": 1674944,
+      "loadMs": 811
+    },
+    {
+      "id": "officelow01-l3-5x5",
+      "name": "OfficeLow01_L3_5x5",
+      "label": "低密办公楼C",
+      "group": "office-low",
+      "src": "office-low/officelow01-l3-5x5",
+      "size": [
+        36.0547,
+        10.02,
+        36.8599
+      ],
+      "min": [
+        -18.0273,
+        0,
+        -18.6094
+      ],
+      "triCount": 9334,
+      "winCount": 418,
+      "winQuads": 416,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          46,
+          13,
+          47
+        ],
+        "cell": 0.8,
+        "cellCount": 28106,
+        "refCount": 42368,
+        "maxRefsPerCell": 88
+      },
+      "palette": {
+        "index": 0,
+        "c0": [
+          0.1763770210432447,
+          0.1763770210432447,
+          0.1763770210432447
+        ],
+        "c1": [
+          0.20544357550195996,
+          0.1880882678013484,
+          0.16790056734834752
+        ],
+        "c2": [
+          1,
+          1,
+          1
+        ]
+      },
+      "winCell": 9,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/officelow01-l3-5x5.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/officelow01-l3-5x5.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 605090,
+        "mask": 7689
+      },
+      "triStart": 4842016,
+      "winStart": 279584,
+      "cellStart": 3761758,
+      "refStart": 1715234,
+      "loadMs": 740
+    },
+    {
+      "id": "officehigh01-l3-5x5",
+      "name": "OfficeHigh01_L3_5x5",
+      "label": "高密写字楼A",
+      "group": "office-high",
+      "src": "office-high/officehigh01-l3-5x5",
+      "size": [
+        36.3052,
+        170.7656,
+        32.2354
+      ],
+      "min": [
+        -18.1812,
+        0,
+        -16.0874
+      ],
+      "triCount": 19609,
+      "winCount": 4494,
+      "winQuads": 3737,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          37,
+          171,
+          33
+        ],
+        "cell": 1,
+        "cellCount": 208791,
+        "refCount": 201368,
+        "maxRefsPerCell": 62
+      },
+      "palette": {
+        "index": 1,
+        "c0": [
+          0.3533266093966531,
+          0.41009058308312285,
+          0.46091215089955534
+        ],
+        "c1": [
+          0.3387508176958536,
+          0.3140136779721847,
+          0.28344582365227716
+        ],
+        "c2": [
+          1,
+          1,
+          1
+        ]
+      },
+      "winCell": 13,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/officehigh01-l3-5x5.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/officehigh01-l3-5x5.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 432619,
+        "mask": 3702
+      },
+      "triStart": 4991360,
+      "winStart": 292960,
+      "cellStart": 3817970,
+      "refStart": 1757602,
+      "loadMs": 901
+    },
+    {
+      "id": "officehigh01-l5-5x5",
+      "name": "OfficeHigh01_L5_5x5",
+      "label": "高密写字楼B",
+      "group": "office-high",
+      "src": "office-high/officehigh01-l5-5x5",
+      "size": [
+        35.8955,
+        180.3359,
+        38.2402
+      ],
+      "min": [
+        -17.9478,
+        0,
+        -19.1201
+      ],
+      "triCount": 12944,
+      "winCount": 3118,
+      "winQuads": 2943,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          35,
+          172,
+          37
+        ],
+        "cell": 1.05,
+        "cellCount": 222740,
+        "refCount": 187506,
+        "maxRefsPerCell": 302
+      },
+      "palette": {
+        "index": 1,
+        "c0": [
+          0.28903846752537343,
+          0.28903846752537343,
+          0.28903846752537343
+        ],
+        "c1": [
+          0.4409010458630842,
+          0.40523841760561463,
+          0.3666126928864047
+        ],
+        "c2": [
+          0.9071033393802101,
+          0.9071033393802101,
+          0.9071033393802101
+        ]
+      },
+      "winCell": 15,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/officehigh01-l5-5x5.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/officehigh01-l5-5x5.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 652458,
+        "mask": 4626
+      },
+      "triStart": 5305104,
+      "winStart": 436768,
+      "cellStart": 4235552,
+      "refStart": 1958970,
+      "loadMs": 938
+    },
+    {
+      "id": "officehigh01-l5-3x2",
+      "name": "OfficeHigh01_L5_3x2",
+      "label": "高密写字楼C",
+      "group": "office-high",
+      "src": "office-high/officehigh01-l5-3x2",
+      "size": [
+        17.2939,
+        70.6895,
+        15.2249
+      ],
+      "min": [
+        -8.647,
+        0,
+        -7.6124
+      ],
+      "triCount": 19451,
+      "winCount": 1550,
+      "winQuads": 1238,
+      "skippedDegenerate": 0,
+      "grid": {
+        "dim": [
+          22,
+          89,
+          20
+        ],
+        "cell": 0.8,
+        "cellCount": 39160,
+        "refCount": 112636,
+        "maxRefsPerCell": 207
+      },
+      "palette": {
+        "index": 2,
+        "c0": [
+          1,
+          0.8302215291373753,
+          0.6435479853226613
+        ],
+        "c1": [
+          0.5152296617951113,
+          0.4775908623040364,
+          0.4474189960293404
+        ],
+        "c2": [
+          0.20490176639819646,
+          0.20490176639819646,
+          0.20490176639819646
+        ]
+      },
+      "winCell": 12,
+      "interior": "Office",
+      "interiorTex": {
+        "file": "tex/interior-Office.png",
+        "w": 256,
+        "h": 256,
+        "bytes": 262144,
+        "outBytes": 91827
+      },
+      "tex": {
+        "base": {
+          "file": "tex/officehigh01-l5-3x2.png",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 4194304
+        },
+        "mask": {
+          "file": "tex/officehigh01-l5-3x2.mask.png",
+          "w": 512,
+          "h": 512,
+          "bytes": 1048576
+        }
+      },
+      "outBytes": {
+        "base": 504643,
+        "mask": 9057
+      },
+      "triStart": 5512208,
+      "winStart": 536544,
+      "cellStart": 4681032,
+      "refStart": 2146476,
+      "loadMs": 682
+    }
+  ]
+}

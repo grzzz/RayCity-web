@@ -1,0 +1,83 @@
+{
+ "format": "cs2-arrows-v1",
+ "source": "29-十二月-11-53-57.cok",
+ "count": 11680,
+ "stride": 20,
+ "atlasPx": 2048,
+ "types": [
+  {
+   "id": 0,
+   "prefab": "NA RoadArrow Forward",
+   "cellX": 0,
+   "cellY": 1536,
+   "cellH": 512,
+   "cellW": 512
+  },
+  {
+   "id": 1,
+   "prefab": "NA RoadArrow Forward Left90",
+   "cellX": 1024,
+   "cellY": 0,
+   "cellH": 512,
+   "cellW": 512
+  },
+  {
+   "id": 2,
+   "prefab": "NA RoadArrow Forward Right90",
+   "cellX": 1536,
+   "cellY": 0,
+   "cellH": 512,
+   "cellW": 512
+  },
+  {
+   "id": 3,
+   "prefab": "NA RoadArrow Forward Left90 Right90",
+   "cellX": 0,
+   "cellY": 0,
+   "cellH": 512,
+   "cellW": 512
+  },
+  {
+   "id": 4,
+   "prefab": "NA RoadArrow Left90 Right90",
+   "cellX": 512,
+   "cellY": 0,
+   "cellH": 512,
+   "cellW": 512
+  },
+  {
+   "id": 5,
+   "prefab": "NA RoadArrow Left180",
+   "cellX": 0,
+   "cellY": 512,
+   "cellH": 576,
+   "cellW": 512
+  },
+  {
+   "id": 6,
+   "prefab": "NA RoadArrow Right180",
+   "cellX": 512,
+   "cellY": 512,
+   "cellH": 576,
+   "cellW": 512
+  }
+ ],
+ "skipped": {
+  "NA RoadArrow Right90": 582,
+  "NA RoadArrow LeftMerge": 181,
+  "NA RoadArrow Right45": 330,
+  "NA RoadArrow Left90": 551,
+  "NA RoadArrow Left45 Right90": 92,
+  "NA RoadArrow Left45": 213,
+  "NA RoadArrow RightMerge": 43,
+  "NA RoadArrow2R Forward Left90 Right90": 10,
+  "NA RoadArrow2R Forward Left90": 20,
+  "NA RoadArrow Left90 Right45": 101,
+  "NA RoadArrow2R Forward": 11,
+  "NA RoadArrow2R Forward Right90": 19,
+  "NA RoadArrow Left45 Right45": 56,
+  "NA RoadArrow2R Right90": 14,
+  "NA RoadArrow2R Left90": 7,
+  "NA RoadArrow2R Left90 Right90": 5
+ }
+}

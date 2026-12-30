@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RayCity · 函数城市</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: rgba(13, 17, 24, 0.74);
+    --line: rgba(255, 255, 255, 0.10);
+    --line-soft: rgba(255, 255, 255, 0.06);
+    --txt: #dfe6ee;
+    --dim: #8ea0b5;
+    --accent: #ff7a3a;
+    --num: "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; overflow: hidden; background: var(--bg); color: var(--txt);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    font-size: 13px; -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; touch-action: none; }
+  #scene.dragging { cursor: grabbing; }
+  /* 按 H 隐藏全部界面层（只剩画布 + 左上角两行纯文字：性能 + 当前坐标）：用来排除浏览器合成界面层对显卡计时的影响 */
+  body.hud-off > :not(#scene):not(#miniHud) { display: none !important; }
+  #miniHud { display: none; position: fixed; left: 14px; top: 12px; pointer-events: none; white-space: pre;
+    font: 12px/1.4 var(--num); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.6); }
+  body.hud-off #miniHud { display: block; }
+
+  /* ---------- 标题 ---------- */
+  #title { position: fixed; left: 14px; top: 12px; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  #title h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .03em; color: #fff; }
+  #title h1 em { font-style: normal; color: var(--accent); }
+  #title .sub { margin-top: 3px; font-size: 11.5px; color: #b8c6d6; }
+
+  /* ---------- 右侧性能面板 ---------- */
+  #panel {
+    position: fixed; right: 12px; top: 12px; width: 298px; max-height: calc(100vh - 24px);
+    overflow: auto; padding: 8px 12px 10px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 28px rgba(0,0,0,.35);
+  }
+  #panel section { padding-top: 2px; }
+  #panel section + section { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+  #panel h2 {
+    margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    color: #ffa678; display: flex; justify-content: space-between; align-items: baseline;
+  }
+  #panel h2 small { font-weight: 400; letter-spacing: 0; color: var(--dim); font-size: 10.5px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 2.5px 0; line-height: 1.3; }
+  .row .k { color: var(--dim); white-space: nowrap; }
+  .row .v { font-family: var(--num); font-size: 12px; color: #f3f7fb; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .v small { font-family: inherit; font-size: 11px; color: var(--dim); }
+  .row .v.good { color: #7ee0a1; }
+  .row .v.warn { color: #ffd166; }
+  .row .v.bad { color: #ff7a7a; }
+  .row.big .v { font-size: 20px; font-weight: 700; }
+  .row.big .k { font-size: 12px; }
+  [hidden] { display: none !important; }
+  #fpsGraph { display: block; width: 100%; height: 42px; margin: 3px 0 2px; border-radius: 5px; background: rgba(255,255,255,.04); }
+  .gpu { font-family: var(--num); font-size: 10.5px; color: #9db0c4; line-height: 1.35; word-break: break-all; padding-top: 3px; }
+
+  /* ---------- 左下控制 ---------- */
+  #controls {
+    position: fixed; left: 12px; bottom: 12px; width: 316px; padding: 9px 12px 10px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 28px rgba(0,0,0,.35);
+    max-height: calc(100vh - 24px); overflow: auto;
+  }
+  #controls .grp { margin-top: 7px; }
+  #controls .grp:first-child { margin-top: 0; }
+  #controls .lbl { font-size: 11px; color: var(--dim); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #controls .lbl b { color: #f3f7fb; font-weight: 600; font-family: var(--num); font-size: 11.5px; }
+  #controls .scaleInfo { font-family: var(--num); font-size: 10.5px; color: #9db0c4; line-height: 1.35; padding-top: 5px; font-variant-numeric: tabular-nums; }
+  #controls .btnScale { flex: 1 1 0; padding-left: 4px; padding-right: 4px; text-align: center; }
+  .btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  button {
+    font: inherit; font-size: 12px; color: #e6edf5; cursor: pointer;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 6px; padding: 4px 9px; line-height: 1.3;
+  }
+  button:hover { background: rgba(255,255,255,.16); }
+  button.on { background: var(--accent); border-color: var(--accent); color: #1b1208; font-weight: 700; }
+  label.chk { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-size: 12px; color: #d5dfea; }
+  label.chk input { accent-color: var(--accent); width: 14px; height: 14px; margin: 0; cursor: pointer; }
+
+  /* ---------- 层次开关 ---------- */
+  #layerSwitches { display: flex; flex-direction: column; gap: 1px; }
+  label.sw {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 4px 0; cursor: pointer; font-size: 12px; color: #d5dfea; line-height: 1.25;
+  }
+  label.sw:hover { color: #fff; }
+  label.sw .nm { display: flex; flex-direction: column; gap: 1px; }
+  label.sw input { position: absolute; opacity: 0; pointer-events: none; }
+  label.sw .track {
+    flex: none; position: relative; width: 30px; height: 16px; border-radius: 9px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.16); transition: background .12s;
+  }
+  label.sw .track::after {
+    content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%;
+    background: #c8d4e0; transition: transform .12s, background .12s;
+  }
+  label.sw input:checked + .track { background: var(--accent); border-color: var(--accent); }
+  label.sw input:checked + .track::after { transform: translateX(14px); background: #1b1208; }
+
+  #help {
+    position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    font-size: 12px; color: #cfdbe8; text-shadow: 0 1px 3px rgba(0,0,0,.9);
+    white-space: nowrap; pointer-events: none;
+  }
+  #help kbd {
+    font-family: var(--num); font-size: 11px; padding: 1px 5px; margin: 0 1px;
+    background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.22); border-radius: 4px;
+  }
+
+  #banner {
+    position: fixed; left: 50%; top: 12px; transform: translateX(-50%);
+    max-width: 60vw; padding: 6px 12px; border-radius: 8px; font-size: 12px;
+    background: rgba(120, 28, 28, .9); border: 1px solid rgba(255,120,120,.5); color: #ffe1e1;
+    display: none; z-index: 30;
+  }
+
+  #loading {
+    position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+    background: rgba(8, 11, 16, 0.78); backdrop-filter: blur(3px);
+  }
+  #loading.show { display: flex; }
+  #loading .box { text-align: center; }
+  #loading .t { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: .04em; }
+  #loading .t::after { content: ""; display: block; width: 46px; height: 3px; margin: 10px auto 0; border-radius: 2px; background: var(--accent); animation: pulse 1s ease-in-out infinite; }
+  #loading .s { margin-top: 8px; font-size: 12px; color: var(--dim); font-family: var(--num); }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+  @media (max-width: 900px) {
+    #panel { width: 256px; }
+    #controls { width: 270px; }
+    #help { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="miniHud"></div>
+
+<div id="title">
+  <h1>RayCity · <em>函数城市</em></h1>
+  <div class="sub" id="titleSub">skyline 真实地形 + 全部路网（地面路 / 高速 / 高架桥 / 匝道共用一套段表）· 默认纯 RAY · 地址加 ?pure3d=1 切到传统 3D 光栅路线</div>
+</div>
+
+<div id="banner"></div>
+
+<aside id="panel">
+  <section>
+    <h2>实时性能 <small id="s-engine">WebGL2</small></h2>
+    <div class="row big"><span class="k">FPS</span><span class="v" id="s-fps">—</span></div>
+    <canvas id="fpsGraph" width="546" height="84"></canvas>
+    <div class="row"><span class="k">帧时间 平均 / P95</span><span class="v" id="s-frame">—</span></div>
+    <div class="row"><span class="k">最慢一帧（近 180 帧）</span><span class="v" id="s-frameMax">—</span></div>
+    <div class="row"><span class="k">主线程 JS 耗时</span><span class="v" id="s-cpu">—</span></div>
+    <div class="row" id="rowGpuTime" hidden><span class="k">显卡耗时 平均 / P95</span><span class="v" id="s-gputime">—</span></div>
+    <div class="gpu" id="s-gpu">—</div>
+  </section>
+
+  <section>
+    <h2>渲染负载 <small>整帧累计</small></h2>
+    <div class="row"><span class="k">分辨率 · 渲染像素</span><span class="v" id="s-res">—</span></div>
+    <div class="row"><span class="k">绘制调用</span><span class="v" id="s-calls">—</span></div>
+    <div class="row"><span class="k">三角面</span><span class="v" id="s-tris">—</span></div>
+    <div class="row"><span class="k">全屏渲染遍</span><span class="v" id="s-passes">—</span></div>
+    <div class="row"><span class="k">着色器 / 几何 / 贴图</span><span class="v" id="s-mem">—</span></div>
+    <div class="row"><span class="k">JS 堆</span><span class="v" id="s-heap">—</span></div>
+  </section>
+
+  <section>
+    <h2>城市与数据 <small id="s-seed">seed —</small></h2>
+    <div class="row"><span class="k">城市规模</span><span class="v" id="s-citySize">—</span></div>
+    <div class="row"><span class="k">楼栋 / 道路 / 高架</span><span class="v" id="s-blocks">—</span></div>
+    <div class="row"><span class="k">楼栋实例</span><span class="v" id="s-bld">—</span></div>
+    <div class="row"><span class="k">楼型分布</span><span class="v" id="s-types">—</span></div>
+    <div class="row" id="rowRam"><span class="k">数据包大小</span><span class="v" id="s-ram">—</span></div>
+    <div class="row" id="rowVram"><span class="k">显存占用</span><span class="v" id="s-vram">—</span></div>
+    <div class="row"><span class="k">数据包读取</span><span class="v" id="s-gen">—</span></div>
+    <div class="row" id="rowWarm"><span class="k">着色器首次编译</span><span class="v" id="s-warm">—</span></div>
+  </section>
+</aside>
+
+<div id="controls">
+  <div class="grp">
+    <div class="lbl"><span>画法</span><b>RAY · 像素射线</b></div>
+  </div>
+  <div class="grp">
+    <div class="lbl"><span>渲染倍数（像素求交分辨率）</span><b id="c-scaleLabel">100%</b></div>
+    <input type="range" id="rngScale" min="25" max="200" step="5" value="100" style="width:100%;accent-color:var(--accent);margin:0 0 5px">
+    <div class="btns">
+      <button class="btnScale" data-scale="50">50%</button>
+      <button class="btnScale" data-scale="75">75%</button>
+      <button class="btnScale" data-scale="100">100%</button>
+      <button class="btnScale" data-scale="150">150%</button>
+      <button class="btnScale" data-scale="200">200%</button>
+    </div>
+    <div class="scaleInfo" id="c-scaleInfo">—</div>
+  </div>
+  <div class="grp" id="grpHideBld">
+    <label class="chk"><input type="checkbox" id="chkHideBld" checked>显示建筑（默认 RAY 函数楼 + 出生点 3D 握手楼；?pure3d=1 为 3D 沿街建筑）</label>
+  </div>
+  <div class="grp">
+    <div class="lbl"><span>层次开关（点一下立即对比性能）</span><b id="c-layerCount">—</b></div>
+    <div id="layerSwitches">
+      <label class="sw"><span class="nm">地面 · 水面</span><input type="checkbox" data-layer="ground" checked><span class="track"></span></label>
+      <label class="sw"><span class="nm">水面（海 / 河）</span><input type="checkbox" data-layer="water" checked><span class="track"></span></label>
+      <label class="sw"><span class="nm">路网</span><input type="checkbox" data-layer="road" checked><span class="track"></span></label>
+      <label class="sw"><span class="nm">桥梁</span><input type="checkbox" data-layer="bridge" checked><span class="track"></span></label>
+      <label class="sw"><span class="nm">楼体（函数楼）</span><input type="checkbox" data-layer="bld" checked><span class="track"></span></label>
+      <label class="sw"><span class="nm">解析阴影</span><input type="checkbox" data-layer="shadow" checked><span class="track"></span></label>
+      <label class="sw"><span class="nm">玻璃反射</span><input type="checkbox" data-layer="refl"><span class="track"></span></label>
+      <label class="sw"><span class="nm">解析抗锯齿</span><input type="checkbox" data-layer="aa" checked><span class="track"></span></label>
+    </div>
+    <div class="btns" style="margin-top:6px">
+      <button id="btnPresetAll">全开</button>
+      <button id="btnPresetGround">只留地形</button>
+      <button id="btnPresetOff">全关（基线）</button>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="lbl"><span>远景降级（距离换性能）</span><b id="c-farDistLabel">1000 m 外</b></div>
+    <div id="farSwitches">
+      <label class="sw"><span class="nm">第一档 · 远景省钱</span><input type="checkbox" id="chkFar" checked><span class="track"></span></label>
+      <label class="sw"><span class="nm">第二档 · 街区整块盒</span><input type="checkbox" id="chkFarBlock" checked><span class="track"></span></label>
+    </div>
+    <input type="range" id="rngFarDist" min="300" max="4000" step="50" value="1000" style="width:100%;accent-color:var(--accent);margin:5px 0 0">
+  </div>
+  <div class="grp">
+    <div class="lbl"><span>昼夜（白天太阳、夜里月亮，阴影跟着转）</span><b id="c-hourLabel">15:00</b></div>
+    <input type="range" id="rngHour" min="0" max="24" step="0.1" value="15" style="width:100%;accent-color:var(--accent);margin:0 0 5px">
+    <div class="btns">
+      <label class="chk"><input type="checkbox" id="chkAuto" checked>自动走时（144 秒一天）</label>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="btns">
+      <button id="btnFly">飞行模式（F）</button>
+      <button id="btnSprint">加速模式：开（Shift 切换）</button>
+      <button id="btnHome">回到出生点（R）</button>
+    </div>
+  </div>
+</div>
+
+<div id="help">
+  <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动 · 鼠标拖拽转镜头 · 滚轮缩放 · <kbd>Shift</kbd> 切换加速（默认开）· <kbd>F</kbd> 飞行 / 落地（<kbd>Space</kbd>/<kbd>C</kbd> 升降）· <kbd>R</kbd> 回出生点 · <kbd>H</kbd> 显示 / 隐藏界面
+</div>
+
+<div id="loading"><div class="box"><div class="t" id="loadingTitle">读取地图数据…</div><div class="s" id="loadingSub"></div></div></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
