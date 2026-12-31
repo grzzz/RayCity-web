@@ -282,7 +282,7 @@ window.addEventListener('keydown', (e) => {
   if (e.repeat) return;
   if (e.code === 'KeyF') toggleFly();
   else if (e.code === 'KeyR') goHome();
-  else if (e.code === 'KeyH') document.body.classList.toggle('hud-off');
+  else if (e.code === 'KeyH') toggleHud();
   else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') toggleSprint();
 });
 window.addEventListener('keyup', (e) => keys.delete(e.code));
@@ -314,6 +314,96 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 window.addEventListener('contextmenu', (e) => e.preventDefault());
 
+/* ============================================================ 手机 / 触屏操控：虚拟摇杆 + 按键
+   ?touch=1 强制显示（PC 调试用），?touch=0 关闭；?hud=1 手机端启动时也默认展开左右面板。
+   摇杆：左下圆盘，按住拖动 → 向量写进 touchMove（x 右为正=横移，y 前为正=前进；推得越远越快，中心 14% 死区）；
+   画面单指拖拽转镜头沿用上面的 canvas pointer 逻辑（和摇杆各占各的触点，互不抢）；
+   按键：面板（显隐左右两块 HUD）/ 升 / 飞行·落地 / 加速 / 降 / 回出生点。升、降是按住生效，走路时按住会自动切到飞行。 */
+
+const touchMove = { x: 0, y: 0 };
+const touchHold = { up: 0, down: 0 };
+const coarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+const touchUIOn = qs.get('touch') === '1' || (qs.get('touch') !== '0' && coarsePointer);
+
+function toggleHud(force) {
+  const off = force === undefined ? !document.body.classList.contains('hud-off') : !!force;
+  document.body.classList.toggle('hud-off', off);
+  const b = $('tbHud');
+  if (b) { b.classList.toggle('on', !off); b.textContent = off ? '面板' : '收起'; }
+}
+
+if (touchUIOn) {
+  document.body.classList.add('touch-on');
+  /* 手机端默认先收起左右两块面板（全屏看城；左上角留一行迷你性能字）；点「面板」展开，再点变回「收起」 */
+  toggleHud(qs.get('hud') === '1' ? false : true);
+}
+
+{
+  const joyBase = $('joyBase'), joyKnob = $('joyKnob');
+  let joyPid = -1;
+  const joySet = (cx, cy) => {
+    const r = joyBase.getBoundingClientRect();
+    const R = Math.max(24, r.width * 0.5 - 14);
+    let dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+    const len = Math.hypot(dx, dy);
+    if (len > R) { dx *= R / len; dy *= R / len; }
+    joyKnob.style.transform = `translate(-50%, -50%) translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    const nx = dx / R, ny = -dy / R;                 // 屏幕 y 向下，取反成“前为正”
+    const m = Math.hypot(nx, ny), dead = 0.14;
+    if (m < dead) { touchMove.x = 0; touchMove.y = 0; return; }
+    const k = Math.min(1, (m - dead) / (1 - dead)) / m;
+    touchMove.x = nx * k; touchMove.y = ny * k;
+  };
+  const joyReset = () => {
+    joyPid = -1; touchMove.x = 0; touchMove.y = 0;
+    joyKnob.style.transform = 'translate(-50%, -50%)';
+    joyBase.classList.remove('on');
+  };
+  joyBase.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    joyPid = e.pointerId;
+    try { joyBase.setPointerCapture(e.pointerId); } catch (_) { /* 不支持捕获也能用 */ }
+    joyBase.classList.add('on');
+    joySet(e.clientX, e.clientY);
+  });
+  joyBase.addEventListener('pointermove', (e) => { if (e.pointerId === joyPid) joySet(e.clientX, e.clientY); });
+  joyBase.addEventListener('pointerup', (e) => { if (e.pointerId === joyPid) joyReset(); });
+  joyBase.addEventListener('pointercancel', (e) => { if (e.pointerId === joyPid) joyReset(); });
+
+  const bindHold = (id, key) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (!player.fly) toggleFly(true);              // 走路时按住升/降 = 直接起飞
+      touchHold[key] = 1;
+      el.classList.add('pressed');
+      try { el.setPointerCapture(e.pointerId); } catch (_) { /* 同上 */ }
+    });
+    const rel = () => { touchHold[key] = 0; el.classList.remove('pressed'); };
+    el.addEventListener('pointerup', rel);
+    el.addEventListener('pointercancel', rel);
+    el.addEventListener('lostpointercapture', rel);
+  };
+  bindHold('tbUp', 'up');
+  bindHold('tbDown', 'down');
+
+  const bindTap = (id, fn) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('click', (e) => { e.preventDefault(); fn(); });
+  };
+  bindTap('tbFly', () => toggleFly());
+  bindTap('tbSprint', () => toggleSprint());
+  bindTap('tbHome', () => goHome());
+  bindTap('tbHud', () => toggleHud());
+}
+
+window.addEventListener('blur', () => {
+  touchMove.x = 0; touchMove.y = 0; touchHold.up = 0; touchHold.down = 0;
+  const jb = $('joyBase'); if (jb) jb.classList.remove('on');
+});
+
 function toggleFly(force) {
   player.fly = force === undefined ? !player.fly : !!force;
   if (!player.fly) player.vy = 0;
@@ -322,6 +412,11 @@ function toggleFly(force) {
 function syncFlyUI() {
   $('btnFly').classList.toggle('on', player.fly);
   $('btnFly').textContent = player.fly ? '飞行中（F 落地）' : '飞行模式（F）';
+  const tb = $('tbFly');
+  if (tb) { tb.classList.toggle('on', player.fly); tb.textContent = player.fly ? '落地' : '飞行'; }
+  const up = $('tbUp'), dn = $('tbDown');
+  if (up) up.classList.toggle('dim', !player.fly);
+  if (dn) dn.classList.toggle('dim', !player.fly);
 }
 function toggleSprint(force) {
   sprintOn = force === undefined ? !sprintOn : !!force;
@@ -332,6 +427,8 @@ function syncSprintUI() {
   if (!b) return;
   b.classList.toggle('on', sprintOn);
   b.textContent = sprintOn ? '加速模式：开（Shift 切换）' : '普通速度（Shift 切换）';
+  const tb = $('tbSprint');
+  if (tb) tb.classList.toggle('on', sprintOn);
 }
 function goHome() {
   if (!plan) return;
@@ -377,8 +474,9 @@ function resolveCollision(px, pz) {
 }
 
 function updatePlayer(dt) {
-  const fwd = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
-  const strafe = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
+  /* 键盘 ±1 + 手机摇杆模拟量（-1..1）叠加；走路按向量长度给速度（摇杆推一半走一半速，键盘斜向仍满速） */
+  const fwd = Math.max(-1, Math.min(1, (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) + touchMove.y));
+  const strafe = Math.max(-1, Math.min(1, (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + touchMove.x));
   const sprint = sprintOn;
   const cy = cam.yaw, cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
 
@@ -389,7 +487,7 @@ function updatePlayer(dt) {
     const len = Math.hypot(dx, dz);
     const spd = sprint ? SPRINT_WALK : 4.8;
     let tx = 0, tz = 0;
-    if (len > 0.01) { tx = dx / len * spd; tz = dz / len * spd; }
+    if (len > 0.01) { const k = spd * Math.min(1, len); tx = dx / len * k; tz = dz / len * k; }
     const acc = 1 - Math.exp(-dt * 12);
     player.vx += (tx - player.vx) * acc;
     player.vz += (tz - player.vz) * acc;
@@ -411,15 +509,15 @@ function updatePlayer(dt) {
       player.yaw = lerpAngle(player.yaw, Math.atan2(mx, mz), 1 - Math.exp(-dt * 14));
     }
   } else {
-    // 飞行：W 朝镜头看的方向飞，Space / C 升降
+    // 飞行：W / 摇杆前推 朝镜头看的方向飞，Space / C / 升·降键 垂直升降
     const spd = sprint ? SPRINT_FLY : 28;
     const fx3 = -Math.sin(cy) * cp, fy3 = -sp, fz3 = -Math.cos(cy) * cp;
     const rx = Math.cos(cy), rz = -Math.sin(cy);
-    const up = (keys.has('Space') ? 1 : 0) - (keys.has('KeyC') || keys.has('ControlLeft') ? 1 : 0);
+    const up = (keys.has('Space') ? 1 : 0) - (keys.has('KeyC') || keys.has('ControlLeft') ? 1 : 0) + touchHold.up - touchHold.down;
     let dx = fx3 * fwd + rx * strafe, dy = fy3 * fwd + up, dz = fz3 * fwd + rz * strafe;
     const len = Math.hypot(dx, dy, dz);
     let tx = 0, ty = 0, tz = 0;
-    if (len > 0.01) { tx = dx / len * spd; ty = dy / len * spd; tz = dz / len * spd; }
+    if (len > 0.01) { const k = spd * Math.min(1, len); tx = dx / len * k; ty = dy / len * k; tz = dz / len * k; }
     const acc = 1 - Math.exp(-dt * 6);
     player.vx += (tx - player.vx) * acc;
     player.vy += (ty - player.vy) * acc;
@@ -990,7 +1088,8 @@ function refreshMiniHud(now) {
   const p95 = sorted[Math.min(n - 1, Math.floor(n * 0.95))];
   const fps = 1000 / Math.max(avg, 0.01);
   const info = renderer.info;
-  const gpuTxt = gpuTimer.supported && gpuTimer.count ? ` · GPU ${gpuTimer.avg.toFixed(2)}/${gpuTimer.p95.toFixed(2)} ms` : '';
+  /* 手机竖屏窄：迷你 HUD 不带显卡耗时（手机上 EXT_disjoint_timer_query 基本也没有），一行放得下 */
+  const gpuTxt = !touchUIOn && gpuTimer.supported && gpuTimer.count ? ` · GPU ${gpuTimer.avg.toFixed(2)}/${gpuTimer.p95.toFixed(2)} ms` : '';
   const line1 = `${fps.toFixed(0)} FPS · 帧 ${avg.toFixed(1)}/${p95.toFixed(1)} ms · ${formatInt(info.render.calls)} DC · ${formatInt(info.render.triangles)} 面${gpuTxt}`;
   const line2 = `坐标 X ${player.x.toFixed(1)} · Y ${player.y.toFixed(1)} · Z ${player.z.toFixed(1)} m`;
   const txt = `${line1}\n${line2}`;
@@ -1272,6 +1371,9 @@ window.__fc = {
   cityStats() { const p = cs2Mode ? (cs2World ? cs2World.info() : null) : ray.planInfo(); return { ...(p || {}), plan: p }; },
   setLayer,
   goHome,
+  toggleHud,
+  /* 手机触屏状态（自测用）：摇杆向量 / 升降按住 / 是否触屏模式 */
+  touchInfo() { return { on: touchUIOn, move: { x: +touchMove.x.toFixed(3), y: +touchMove.y.toFixed(3) }, hold: { up: touchHold.up, down: touchHold.down }, fly: player.fly, hudOff: document.body.classList.contains('hud-off') }; },
   setHour(h) {
     hour = ((+h % 24) + 24) % 24;
     autoHour = false;

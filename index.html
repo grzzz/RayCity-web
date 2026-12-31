@@ -25,8 +25,9 @@
   }
   #scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; touch-action: none; }
   #scene.dragging { cursor: grabbing; }
-  /* 按 H 隐藏全部界面层（只剩画布 + 左上角两行纯文字：性能 + 当前坐标）：用来排除浏览器合成界面层对显卡计时的影响 */
-  body.hud-off > :not(#scene):not(#miniHud) { display: none !important; }
+  /* 按 H 隐藏全部界面层（只剩画布 + 左上角两行纯文字：性能 + 当前坐标）：用来排除浏览器合成界面层对显卡计时的影响
+     手机端（body.touch-on）隐藏时保留触屏操控层：#touchUI（摇杆 + 按键）不跟着藏 */
+  body.hud-off > :not(#scene):not(#miniHud):not(#touchUI) { display: none !important; }
   #miniHud { display: none; position: fixed; left: 14px; top: 12px; pointer-events: none; white-space: pre;
     font: 12px/1.4 var(--num); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.6); }
   body.hud-off #miniHud { display: block; }
@@ -137,6 +138,58 @@
   #loading .t::after { content: ""; display: block; width: 46px; height: 3px; margin: 10px auto 0; border-radius: 2px; background: var(--accent); animation: pulse 1s ease-in-out infinite; }
   #loading .s { margin-top: 8px; font-size: 12px; color: var(--dim); font-family: var(--num); }
   @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+  /* ---------- 手机 / 触屏操控：左下虚拟摇杆 + 右下按键（PC 鼠标设备不显示；?touch=1 强制显示，?touch=0 关闭） ---------- */
+  #touchUI { display: none; }
+  body.touch-on #touchUI { display: block; }
+  body.touch-on #scene { cursor: default; }
+  #joyBase {
+    position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(20px, env(safe-area-inset-bottom));
+    width: 34vw; height: 34vw; min-width: 104px; min-height: 104px; max-width: 150px; max-height: 150px;
+    border-radius: 50%; z-index: 22; touch-action: none;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.10), rgba(13,17,24,.46));
+    border: 1.5px solid rgba(255,255,255,.32);
+    box-shadow: 0 4px 18px rgba(0,0,0,.35), inset 0 0 26px rgba(0,0,0,.28);
+  }
+  #joyBase.on { border-color: var(--accent); }
+  #joyBase .cross { position: absolute; background: rgba(255,255,255,.14); pointer-events: none; }
+  #joyBase .cross.h { left: 12%; right: 12%; top: 50%; height: 1px; }
+  #joyBase .cross.v { top: 12%; bottom: 12%; left: 50%; width: 1px; }
+  #joyKnob {
+    position: absolute; left: 50%; top: 50%; width: 42%; height: 42%; border-radius: 50%;
+    transform: translate(-50%, -50%); pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), rgba(214,226,238,.5));
+    border: 1px solid rgba(255,255,255,.55); box-shadow: 0 3px 10px rgba(0,0,0,.42);
+  }
+  #joyBase.on #joyKnob { background: radial-gradient(circle at 35% 30%, #ffe2d0, var(--accent)); border-color: #ffd0b0; }
+  #touchBtns {
+    position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom));
+    display: grid; grid-template-areas: "hud up fly" "spr down home"; gap: 8px; z-index: 22; touch-action: none;
+  }
+  #tbHud { grid-area: hud; } #tbUp { grid-area: up; } #tbFly { grid-area: fly; }
+  #tbSprint { grid-area: spr; } #tbDown { grid-area: down; } #tbHome { grid-area: home; }
+  .tbtn {
+    width: 54px; height: 54px; border-radius: 50%; padding: 0; font-size: 12px; font-weight: 600; line-height: 1.15;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #eef3f8; background: rgba(13,17,24,.58); border: 1.5px solid rgba(255,255,255,.30);
+    box-shadow: 0 3px 12px rgba(0,0,0,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  }
+  .tbtn:hover { background: rgba(13,17,24,.58); }
+  .tbtn:active, .tbtn.pressed { background: rgba(255,122,58,.85); border-color: var(--accent); color: #1b1208; }
+  .tbtn.on { background: var(--accent); border-color: var(--accent); color: #1b1208; font-weight: 700; }
+  .tbtn.dim { opacity: .45; }
+  #tbFly { border-color: rgba(255,170,120,.65); }
+  /* 手机端两块面板（右侧性能面板 / 左下控制面板）改成上下两张全宽抽屉：上面板贴顶，下抽屉停在摇杆区上方，各自可滚动 */
+  body.touch-on #title { display: none; }
+  body.touch-on #panel, body.touch-on #controls {
+    left: 8px; right: 8px; width: auto; max-height: 30vh; overflow: auto;
+  }
+  body.touch-on #panel { top: 8px; }
+  body.touch-on #controls { top: auto; bottom: 186px; }
+  body.touch-on #help { display: none; }
+  /* 手机竖屏窄：迷你 HUD 两行允许折行、字号略小，别再被右边缘截断 */
+  body.touch-on #miniHud { font-size: 10.5px; line-height: 1.35; left: 10px; right: 10px; white-space: pre-wrap; }
 
   @media (max-width: 900px) {
     #panel { width: 256px; }
@@ -254,6 +307,21 @@
 
 <div id="help">
   <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 走动 · 鼠标拖拽转镜头 · 滚轮缩放 · <kbd>Shift</kbd> 切换加速（默认开）· <kbd>F</kbd> 飞行 / 落地（<kbd>Space</kbd>/<kbd>C</kbd> 升降）· <kbd>R</kbd> 回出生点 · <kbd>H</kbd> 显示 / 隐藏界面
+</div>
+
+<!-- 手机 / 触屏操控层（PC 不显示；?touch=1 强制显示）：
+     左下摇杆 = 走 / 飞的方向（前后左右，模拟量推多少走多快）；画面上单指拖拽 = 转镜头；
+     右下六键 = 面板（显隐左右两块 HUD）/ 升 / 飞行·落地 / 加速 / 降 / 回出生点（升、降在走路时按住会自动切到飞行） -->
+<div id="touchUI">
+  <div id="joyBase"><div class="cross h"></div><div class="cross v"></div><div id="joyKnob"></div></div>
+  <div id="touchBtns">
+    <button class="tbtn" id="tbHud" type="button">面板</button>
+    <button class="tbtn" id="tbUp" type="button">升</button>
+    <button class="tbtn" id="tbFly" type="button">飞行</button>
+    <button class="tbtn" id="tbSprint" type="button">加速</button>
+    <button class="tbtn" id="tbDown" type="button">降</button>
+    <button class="tbtn" id="tbHome" type="button">出生点</button>
+  </div>
 </div>
 
 <div id="loading"><div class="box"><div class="t" id="loadingTitle">读取地图数据…</div><div class="s" id="loadingSub"></div></div></div>
